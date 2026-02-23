@@ -468,7 +468,7 @@ class Random_char:
         else:
             return False
 
-    def create_position(self,screen,step : float =1):
+    def create_position(self,screen,step : float =1,image : pygame.image=None):
         # create position was called for first time, cycle is created(when will step increase)
         
         if self.is_decimal(step) and step !=self.old_step:
@@ -488,7 +488,7 @@ class Random_char:
         
         self.cycle_number +=1 #check if step is new or is called for first time
         self.old_step=step
-        self.draw(screen)
+        self.draw(screen,image)
 # make step is vital because else would rect stuck in loop
     def make_step(self,step):
 
@@ -520,10 +520,15 @@ class Random_char:
 
             self.generate_target_y()
 
-    def draw(self,screen):
+    def draw(self,screen,image):
+
 
         self.rect= pygame.Rect(self.x,self.y,self.w,self.h)
         pygame.draw.rect(screen,self.color,self.rect)
+
+        if image!=None:
+
+            screen.blit(image,self.rect)
     
 
         

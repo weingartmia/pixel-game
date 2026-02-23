@@ -135,15 +135,17 @@ class MainGame:
         images={"0.png","1.png","2.png","3.png","4.png","6.png","15.png","7.png","8.png","9.png","10.png","11.png","12.png","13.png","14.png","22.png","23.png","24.png"}
         player_images_raw={"16.png","17.png","18.png","19.png"}
         hearts_images_raw={"20.png","21.png"}
+        random_char_raw={"25.png"}
 
         self.pygame_images={}
         self.player_images={}
         self.hearts_images={}
+        self.random_rect_images={}
 
         self._read_files(images,self.pygame_images)
         self._read_files(player_images_raw,self.player_images)
         self._read_files(hearts_images_raw,self.hearts_images)
-       
+        self._read_files(random_char_raw,self.random_rect_images)
 
         self.player=my_widgets.Player_char(size_x=500,size_y=500,screen=self.screen,tail=True)
         self.random_rect= my_widgets.Random_char(size_x=500,size_y=500,color=(50,170,100),x=250,y=250,w=70,h=70)
@@ -182,7 +184,7 @@ class MainGame:
                 with resources.files("resources").joinpath(name).open("r", encoding="utf-8") as f:
  
                     dict[int(name.replace(".png",""))]=pygame.image.load(f).convert_alpha()
-                    # sys.exit()
+                    sys.exit()
             except Exception as e:
                 print(f"Error: config.json not found in package resources. {e}")
                 sys.exit(1)
